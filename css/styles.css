@@ -29,7 +29,7 @@
   --warning: #f2a93b;
   --danger: #ef5a5a;
 
-  --sidebar-collapsed: 76px;
+  --sidebar-collapsed: 104px;
   --sidebar-expanded: 268px;
 
   --radius-xl: 24px;
@@ -418,19 +418,45 @@ label.field-label {
 
 /* ---------- Gantt ---------- */
 
-.gantt-wrap { padding: 20px; overflow-x: auto; }
+.gantt-wrap { padding: 20px 20px 24px; overflow-x: auto; }
+
+/* Header band (month/day row) — was defaulting to a solid white block;
+   blend it into the glass panel instead of sitting on top of it. */
+.gantt-wrap .gantt .grid-header { fill: rgba(0, 10, 26, 0.55); stroke: var(--glass-border); stroke-width: 1; }
 .gantt-wrap .gantt .grid-background { fill: transparent; }
-.gantt-wrap .gantt .grid-row { fill: rgba(255,255,255,0.02); }
-.gantt-wrap .gantt .grid-row:nth-child(even) { fill: rgba(255,255,255,0.015); }
-.gantt-wrap .gantt .tick { stroke: rgba(255,255,255,0.08); }
-.gantt-wrap .gantt .tick.thick { stroke: rgba(255,255,255,0.16); }
-.gantt-wrap .gantt .today-highlight { fill: rgba(200,16,46,0.12); }
+.gantt-wrap .gantt .grid-row { fill: rgba(255,255,255,0.025); }
+.gantt-wrap .gantt .grid-row:nth-child(even) { fill: rgba(255,255,255,0.045); }
+.gantt-wrap .gantt .row-line { stroke: rgba(255,255,255,0.07); }
+.gantt-wrap .gantt .tick { stroke: rgba(255,255,255,0.09); }
+.gantt-wrap .gantt .tick.thick { stroke: rgba(255,255,255,0.22); }
+.gantt-wrap .gantt .today-highlight { fill: rgba(200,16,46,0.14); }
 .gantt-wrap .gantt text { fill: var(--text-secondary); font-family: 'Barlow', sans-serif; font-size: 11px; }
-.gantt-wrap .gantt .bar { fill: var(--navy-500); stroke: var(--navy-500); }
+.gantt-wrap .gantt .upper-text { fill: var(--text-primary); font-weight: 600; }
+.gantt-wrap .gantt .lower-text { fill: var(--text-muted); }
+
+/* Bars — a calmer navy track with the red as the one accent color,
+   so progress is the only thing that pops. */
+.gantt-wrap .gantt .bar { fill: var(--navy-600); stroke: var(--glass-border-strong); stroke-width: 0.6; }
 .gantt-wrap .gantt .bar-progress { fill: var(--red-bright); }
 .gantt-wrap .gantt .bar-label { fill: #fff; font-weight: 600; }
-.gantt-wrap .gantt .bar-wrapper:hover .bar { fill: var(--navy-600); }
-.gantt-wrap .gantt .lower-text, .gantt-wrap .gantt .upper-text { fill: var(--text-secondary); }
+.gantt-wrap .gantt .bar-label.big { fill: var(--text-primary); }
+.gantt-wrap .gantt .bar-wrapper:hover .bar,
+.gantt-wrap .gantt .bar-wrapper.active .bar { fill: var(--navy-500); }
+.gantt-wrap .gantt .bar-wrapper:hover .bar-progress,
+.gantt-wrap .gantt .bar-wrapper.active .bar-progress { fill: #ff4d63; }
+.gantt-wrap .gantt .bar-invalid { fill: transparent; stroke: var(--text-muted); }
+.gantt-wrap .gantt .bar-invalid ~ .bar-label { fill: var(--text-secondary); }
+
+.gantt-wrap .gantt .handle { fill: #fff; opacity: 0; }
+.gantt-wrap .gantt .bar-wrapper:hover .handle { opacity: 0.75; }
+.gantt-wrap .gantt .arrow { fill: none; stroke: rgba(255,255,255,0.35); }
+
+/* Popup — we already supply our own dark, bordered bubble via
+   custom_popup_html; strip Frappe's default wrapper chrome so it
+   doesn't double up with a second translucent box behind it. */
+.gantt-wrap .gantt-container .popup-wrapper { background: transparent; box-shadow: none; padding: 0; }
+.gantt-wrap .gantt-container .popup-wrapper .pointer { display: none; }
+
 .gantt-wrap .gantt-container { background: transparent !important; }
 
 .loading-screen { display:flex; align-items:center; justify-content:center; min-height: 100vh; color: var(--text-muted); font-size: 14px; }
