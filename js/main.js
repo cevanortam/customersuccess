@@ -133,15 +133,6 @@ initAuthWatcher(enterApp, showLogin);
    Sidebar
    --------------------------------------------------------------- */
 const sidebar = document.getElementById("sidebar");
-const sidebarToggle = document.getElementById("sidebar-toggle");
-let pinnedExpanded = false;
-
-sidebarToggle.addEventListener("click", () => {
-  pinnedExpanded = !pinnedExpanded;
-  sidebar.classList.toggle("expanded", pinnedExpanded);
-});
-sidebar.addEventListener("mouseenter", () => { if (!pinnedExpanded) sidebar.classList.add("expanded"); });
-sidebar.addEventListener("mouseleave", () => { if (!pinnedExpanded) sidebar.classList.remove("expanded"); });
 
 function renderSidebarUser() {
   const p = state.profile;
@@ -175,7 +166,6 @@ function buildNav() {
         document.querySelectorAll(".nav-item").forEach((el) => el.classList.remove("open"));
         if (!isOpen) {
           wrap.classList.add("open");
-          if (!pinnedExpanded) { pinnedExpanded = true; sidebar.classList.add("expanded"); }
         }
         navigate(item.submenu[0].route);
       } else {
