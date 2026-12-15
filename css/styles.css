@@ -248,9 +248,9 @@ label.field-label {
   font-weight: 800; font-family: 'Barlow Condensed', sans-serif; font-size: 17px;
   box-shadow: 0 4px 14px rgba(200,16,46,0.35);
 }
-.sidebar-brand .brand-text { opacity: 0; transition: opacity .2s var(--ease); font-size: 15px; font-weight: 700; }
+.sidebar-brand .brand-text { opacity: 0; transition: opacity .2s var(--ease); font-size: 17px; font-weight: 700; }
 .sidebar.expanded .sidebar-brand .brand-text { opacity: 1; transition-delay: .08s; }
-.sidebar-brand .brand-text small { display:block; font-weight: 400; color: var(--text-muted); font-size: 11px; }
+.sidebar-brand .brand-text small { display:block; font-weight: 400; color: var(--text-muted); font-size: 12.5px; }
 
 .sidebar-nav { flex: 1; overflow-y: auto; overflow-x: hidden; padding: 4px 0; }
 
@@ -258,8 +258,8 @@ label.field-label {
 .nav-item-head {
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 13px 0 13px 26px;
+  gap: 18px;
+  padding: 16px 0 16px 26px;
   white-space: nowrap;
   cursor: pointer;
   color: var(--text-secondary);
@@ -267,10 +267,10 @@ label.field-label {
 }
 .nav-item-head:hover { background: rgba(255,255,255,0.06); color: var(--text-primary); }
 .nav-item.active > .nav-item-head { color: var(--text-primary); background: rgba(200,16,46,0.12); box-shadow: inset 3px 0 0 var(--red-bright); }
-.nav-item-head .nav-icon { width: 22px; height: 22px; flex-shrink: 0; display:flex; align-items:center; justify-content:center; }
-.nav-item-head .nav-label { opacity: 0; font-size: 14.5px; font-weight: 600; transition: opacity .18s var(--ease); flex: 1; }
+.nav-item-head .nav-icon { width: 28px; height: 28px; flex-shrink: 0; display:flex; align-items:center; justify-content:center; }
+.nav-item-head .nav-label { opacity: 0; font-size: 16px; font-weight: 600; transition: opacity .18s var(--ease); flex: 1; }
 .sidebar.expanded .nav-item-head .nav-label { opacity: 1; transition-delay: .06s; }
-.nav-item-head .nav-chevron { opacity: 0; transition: opacity .18s var(--ease), transform .2s var(--ease); margin-right: 14px; font-size: 11px; color: var(--text-muted); }
+.nav-item-head .nav-chevron { opacity: 0; transition: opacity .18s var(--ease), transform .2s var(--ease); margin-right: 14px; font-size: 12px; color: var(--text-muted); }
 .sidebar.expanded .nav-item-head .nav-chevron { opacity: 1; }
 .nav-item.open .nav-chevron { transform: rotate(90deg); }
 
@@ -283,7 +283,7 @@ label.field-label {
 .sidebar:not(.expanded) .nav-submenu { max-height: 0 !important; }
 .nav-sub-link {
   display: block;
-  padding: 9px 0 9px 62px;
+  padding: 9px 0 9px 72px;
   font-size: 13.5px;
   color: var(--text-muted);
   white-space: nowrap;
@@ -296,16 +296,16 @@ label.field-label {
 .sidebar-footer { border-top: 1px solid var(--glass-border); padding: 14px 0 16px 26px; }
 .sidebar-user { display:flex; align-items:center; gap: 14px; cursor:pointer; white-space:nowrap; }
 .sidebar-user .avatar {
-  width: 32px; height: 32px; border-radius: 50%; flex-shrink:0;
+  width: 38px; height: 38px; border-radius: 50%; flex-shrink:0;
   background: var(--navy-600); display:flex; align-items:center; justify-content:center;
-  font-size: 13px; font-weight: 700; border: 1px solid var(--glass-border);
+  font-size: 14.5px; font-weight: 700; border: 1px solid var(--glass-border);
 }
-.sidebar-user .user-meta { opacity: 0; transition: opacity .2s var(--ease); font-size: 13px; }
+.sidebar-user .user-meta { opacity: 0; transition: opacity .2s var(--ease); font-size: 14.5px; }
 .sidebar.expanded .sidebar-user .user-meta { opacity: 1; transition-delay: .08s; }
-.sidebar-user .user-meta small { display:block; color: var(--text-muted); font-size: 11px; }
+.sidebar-user .user-meta small { display:block; color: var(--text-muted); font-size: 12px; }
 
 .sidebar-toggle {
-  position: absolute; top: 24px; right: -13px;
+  position: absolute; top: 96px; right: -13px;
   width: 26px; height: 26px; border-radius: 50%;
   background: var(--navy-700); border: 1px solid var(--glass-border-strong);
   display:flex; align-items:center; justify-content:center; cursor:pointer;
