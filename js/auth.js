@@ -48,24 +48,41 @@ export async function logout() {
 
 /**
  * First-time setup: creates the very first account in the system and
- * marks it admin. The database rules only allow this self-write when
- * the /users node is completely empty, so it will cleanly fail (and
- * this function throws) if an admin has already been set up.
+ * marks it admin. We can't check whether /users already exists before
+ * signing in — the database rules only allow reading /users once
+ * authenticated — so instead we sign in first and then attempt the
+ * profile write. The rules themselves only allow that self-write when
+ * the /users node is completely empty, so if an admin already exists
+ * the write is rejected and we throw ALREADY_BOOTSTRAPPED (and sign
+ * back out, since this account has no valid profile).
  */
 export async function bootstrapFirstAdmin({ name, email, password }) {
-  const existing = await get(ref(db, "users"));
-  if (existing.exists()) {
-    throw new Error("ALREADY_BOOTSTRAPPED");
-  }
   await createUserWithEmailAndPassword(auth, email.trim(), password);
   const uid = auth.currentUser.uid;
-  await set(ref(db, `users/${uid}`), {
+  const profile = {
     name: name.trim(),
     email: email.trim(),
     role: "admin",
     siteId: null,
     createdAt: Date.now(),
-  });
+  };
+  try {
+    await set(ref(db, `users/${uid}`), profile);
+  } catch (err) {
+    await signOut(auth);
+    if (err && err.code === "PERMISSION_DENIED") {
+      throw new Error("ALREADY_BOOTSTRAPPED");
+    }
+    throw err;
+  }
+  // The auth-state listener fires the instant sign-in completes above —
+  // before this profile write lands — so it will have already concluded
+  // "no profile yet" and shown the login screen again. Writing the
+  // profile doesn't retrigger that listener, so the caller is
+  // responsible for transitioning into the app itself using the
+  // returned profile (see main.js).
+  state.profile = profile;
+  return profile;
 }
 
 /**

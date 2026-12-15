@@ -80,7 +80,11 @@ bootstrapForm.addEventListener("submit", async (e) => {
   const errEl = document.getElementById("bootstrap-error");
   errEl.textContent = "";
   try {
-    await bootstrapFirstAdmin({ name, email, password });
+    const profile = await bootstrapFirstAdmin({ name, email, password });
+    // The auth-state listener already fired (and found no profile yet)
+    // by the time this resolves, so it won't transition us into the app
+    // on its own — do it directly with the profile we just created.
+    enterApp(profile);
   } catch (err) {
     if (err && err.message === "ALREADY_BOOTSTRAPPED") {
       errEl.textContent = "An admin account already exists — please sign in instead.";
@@ -103,25 +107,27 @@ function friendlyAuthError(err) {
 /* ---------------------------------------------------------------
    Auth state -> app shell
    --------------------------------------------------------------- */
-initAuthWatcher(
-  (profile) => {
-    document.getElementById("login-screen").style.display = "none";
-    document.getElementById("app-root").style.display = "flex";
-    startListeners(() => { if (state.ready) renderCurrentRoute(); });
-    onStateReady(() => {
-      renderSidebarUser();
-      buildNav();
-      renderCurrentRoute();
-    });
-  },
-  () => {
-    stopListeners();
-    document.getElementById("app-root").style.display = "none";
-    document.getElementById("login-screen").style.display = "flex";
-    document.getElementById("login-email").value = "";
-    document.getElementById("login-password").value = "";
-  }
-);
+function enterApp(profile) {
+  state.profile = profile;
+  document.getElementById("login-screen").style.display = "none";
+  document.getElementById("app-root").style.display = "flex";
+  startListeners(() => { if (state.ready) renderCurrentRoute(); });
+  onStateReady(() => {
+    renderSidebarUser();
+    buildNav();
+    renderCurrentRoute();
+  });
+}
+
+function showLogin() {
+  stopListeners();
+  document.getElementById("app-root").style.display = "none";
+  document.getElementById("login-screen").style.display = "flex";
+  document.getElementById("login-email").value = "";
+  document.getElementById("login-password").value = "";
+}
+
+initAuthWatcher(enterApp, showLogin);
 
 /* ---------------------------------------------------------------
    Sidebar
