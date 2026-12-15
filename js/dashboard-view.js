@@ -1,5 +1,5 @@
-import { state, allActionsFlat, allProjectsList, siteName } from "./state.js";
-import { escapeHtml, fmtDate, daysUntil, deadlineBadge, sortBy } from "./utils.js";
+import { state, allActionsFlat, allProjectsList, siteName } from "./state.js?v=4";
+import { escapeHtml, fmtDate, daysUntil, deadlineBadge, sortBy } from "./utils.js?v=4";
 
 const HORIZON_DAYS = 10; // "nearing a deadline" window shown on the dashboard
 

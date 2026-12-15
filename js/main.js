@@ -1,12 +1,12 @@
-import { auth } from "./firebase-config.js";
-import { state, startListeners, stopListeners, onStateReady, isAdmin } from "./state.js";
-import { initAuthWatcher, loginWithEmail, logout, bootstrapFirstAdmin } from "./auth.js";
-import { initials, showToast } from "./utils.js";
-import { renderDashboard } from "./dashboard-view.js";
-import { renderSites } from "./sites-view.js";
-import { renderUsers } from "./users-view.js";
-import { renderProjectsList, renderNewProjectModal } from "./projects-view.js";
-import { renderProjectDetail } from "./project-detail-view.js";
+import { auth } from "./firebase-config.js?v=4";
+import { state, startListeners, stopListeners, onStateReady, isAdmin } from "./state.js?v=4";
+import { initAuthWatcher, loginWithEmail, logout, bootstrapFirstAdmin } from "./auth.js?v=4";
+import { initials, showToast } from "./utils.js?v=4";
+import { renderDashboard } from "./dashboard-view.js?v=4";
+import { renderSites } from "./sites-view.js?v=4";
+import { renderUsers } from "./users-view.js?v=4";
+import { renderProjectsList, renderNewProjectModal } from "./projects-view.js?v=4";
+import { renderProjectDetail } from "./project-detail-view.js?v=4";
 
 /* ---------------------------------------------------------------
    Icons (inline SVG, currentColor so they inherit nav text color)
@@ -37,8 +37,6 @@ const NAV = [
     submenu: [{ id: "users-all", label: "Manage Users", route: "users" }],
   },
 ];
-
-let openNavId = "dashboard";
 
 /* ---------------------------------------------------------------
    Login screen wiring

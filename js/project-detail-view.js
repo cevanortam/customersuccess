@@ -1,8 +1,8 @@
-import { db, ref, push, set, update, remove } from "./firebase-config.js";
-import { state, isAdmin, canEditSite, siteName } from "./state.js";
-import { escapeHtml, fmtDate, fmtDateTime, deadlineBadge, progressFillClass, showToast, sortBy, uid } from "./utils.js";
-import { openModal, closeModal } from "./modal.js";
-import { renderGanttTab } from "./gantt-view.js";
+import { db, ref, push, set, update, remove } from "./firebase-config.js?v=4";
+import { state, isAdmin, canEditSite, siteName } from "./state.js?v=4";
+import { escapeHtml, fmtDate, fmtDateTime, deadlineBadge, progressFillClass, showToast, sortBy } from "./utils.js?v=4";
+import { openModal, closeModal } from "./modal.js?v=4";
+import { renderGanttTab } from "./gantt-view.js?v=4";
 
 let activeTab = "tracker";
 let debounceTimers = {};

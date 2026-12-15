@@ -1,8 +1,8 @@
-import { db, ref, update, remove } from "./firebase-config.js";
-import { state, siteName } from "./state.js";
-import { escapeHtml, showToast, sortBy, initials } from "./utils.js";
-import { openModal, closeModal } from "./modal.js";
-import { adminCreateUser } from "./auth.js";
+import { db, ref, update, remove } from "./firebase-config.js?v=4";
+import { state, siteName } from "./state.js?v=4";
+import { escapeHtml, showToast, sortBy, initials } from "./utils.js?v=4";
+import { openModal, closeModal } from "./modal.js?v=4";
+import { adminCreateUser } from "./auth.js?v=4";
 
 export function renderUsers(main) {
   const users = Object.entries(state.users).map(([id, u]) => ({ id, ...u }));

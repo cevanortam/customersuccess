@@ -1,7 +1,7 @@
-import { db, ref, push, set, update } from "./firebase-config.js";
-import { state } from "./state.js";
-import { escapeHtml, fmtDate, showToast, sortBy } from "./utils.js";
-import { openModal, closeModal } from "./modal.js";
+import { db, ref, push, set, update } from "./firebase-config.js?v=4";
+import { state } from "./state.js?v=4";
+import { escapeHtml, fmtDate, showToast, sortBy } from "./utils.js?v=4";
+import { openModal, closeModal } from "./modal.js?v=4";
 
 export function renderSites(main) {
   const sites = Object.entries(state.sites).map(([id, s]) => ({ id, ...s }));

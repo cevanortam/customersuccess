@@ -2,8 +2,8 @@ import {
   auth, db, ref, get, set,
   signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged,
   createUserWithoutSignIn,
-} from "./firebase-config.js";
-import { state } from "./state.js";
+} from "./firebase-config.js?v=4";
+import { state } from "./state.js?v=4";
 
 /**
  * Wires up the auth-state listener. Calls onLoggedIn(profile) once a

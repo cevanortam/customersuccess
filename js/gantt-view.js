@@ -1,8 +1,6 @@
-import { db, ref, push, set, update, remove } from "./firebase-config.js";
-import { escapeHtml, showToast, sortBy } from "./utils.js";
-import { openModal, closeModal } from "./modal.js";
-
-let ganttInstance = null;
+import { db, ref, push, set, update, remove } from "./firebase-config.js?v=4";
+import { escapeHtml, showToast, sortBy } from "./utils.js?v=4";
+import { openModal, closeModal } from "./modal.js?v=4";
 
 export function renderGanttTab(container, project, projectId, canEdit) {
   const milestones = Object.entries(project.milestones || {}).map(([id, m]) => ({ id, ...m }));
@@ -36,7 +34,7 @@ export function renderGanttTab(container, project, projectId, canEdit) {
     }));
     try {
       // eslint-disable-next-line no-undef
-      ganttInstance = new Gantt("#gantt-svg", tasks, {
+      new Gantt("#gantt-svg", tasks, {
         view_mode: "Week",
         date_format: "YYYY-MM-DD",
         custom_popup_html: (task) => `<div style="background:#0a2340;border:1px solid rgba(255,255,255,0.2);border-radius:10px;padding:10px 14px;color:#fff;font-family:Barlow,sans-serif;">

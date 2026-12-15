@@ -1,7 +1,7 @@
-import { db, ref, push, set } from "./firebase-config.js";
-import { state, isAdmin, siteName, allProjectsList } from "./state.js";
-import { escapeHtml, fmtDate, showToast, sortBy } from "./utils.js";
-import { openModal, closeModal } from "./modal.js";
+import { db, ref, push, set } from "./firebase-config.js?v=4";
+import { state, isAdmin, siteName, allProjectsList } from "./state.js?v=4";
+import { escapeHtml, fmtDate, showToast, sortBy } from "./utils.js?v=4";
+import { openModal, closeModal } from "./modal.js?v=4";
 
 export function renderProjectsList(main, navigate) {
   const projects = sortBy(allProjectsList(), (p) => p.name || "");

@@ -1,7 +1,7 @@
 // Central in-memory store. Firebase listeners keep this updated live;
 // views re-render from here rather than each wiring their own listener.
 
-import { db, ref, onValue } from "./firebase-config.js";
+import { db, ref, onValue } from "./firebase-config.js?v=4";
 
 export const state = {
   firebaseUser: null,   // raw Firebase Auth user object
