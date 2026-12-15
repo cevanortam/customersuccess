@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Customer Success Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/frappe-gantt/0.6.1/frappe-gantt.css">
+<link rel="stylesheet" href="css/styles.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/frappe-gantt/0.6.1/frappe-gantt.js"></script>
+</head>
+<body>
+
+  <!-- ===================== LOGIN ===================== -->
+  <div id="login-screen" class="login-wrap">
+    <div class="glass-panel login-box">
+      <div class="mark-lg">CS</div>
+      <h1 id="login-title">Customer Success Hub</h1>
+      <div class="tag" id="login-tag">Sign in to continue</div>
+
+      <form id="login-form">
+        <div class="field-row">
+          <label class="field-label">Email</label>
+          <input class="input" type="email" id="login-email" required autocomplete="username" />
+        </div>
+        <div class="field-row">
+          <label class="field-label">Password</label>
+          <input class="input" type="password" id="login-password" required autocomplete="current-password" />
+        </div>
+        <button class="btn btn-primary" type="submit" style="width:100%;justify-content:center;">Sign In</button>
+        <div class="login-error" id="login-error"></div>
+      </form>
+
+      <form id="bootstrap-form" style="display:none;">
+        <div class="field-row">
+          <label class="field-label">Your Name</label>
+          <input class="input" type="text" id="bootstrap-name" required />
+        </div>
+        <div class="field-row">
+          <label class="field-label">Email</label>
+          <input class="input" type="email" id="bootstrap-email" required />
+        </div>
+        <div class="field-row">
+          <label class="field-label">Password</label>
+          <input class="input" type="password" id="bootstrap-password" required minlength="6" />
+        </div>
+        <button class="btn btn-primary" type="submit" style="width:100%;justify-content:center;">Create Admin Account</button>
+        <div class="login-error" id="bootstrap-error"></div>
+      </form>
+
+      <div class="login-switch" id="login-switch-link">First time setting this up? Create the admin account</div>
+    </div>
+  </div>
+
+  <!-- ===================== APP SHELL ===================== -->
+  <div id="app-root" style="display:none;">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-toggle" id="sidebar-toggle">▶</div>
+      <div class="sidebar-brand">
+        <div class="mark">CS</div>
+        <div class="brand-text">Customer Success<small>Hub</small></div>
+      </div>
+      <nav class="sidebar-nav" id="sidebar-nav"></nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-user" id="sidebar-user-btn">
+          <div class="avatar" id="sidebar-avatar">?</div>
+          <div class="user-meta" id="sidebar-user-meta">—<small>—</small></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-area" id="main-area">
+      <!-- view content injected here -->
+    </main>
+  </div>
+
+  <div id="modal-host"></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+
+    "users": {
+      ".read": "auth != null",
+      "$uid": {
+        ".write": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'admin' || (auth.uid === $uid && !root.child('users').exists()))",
+        ".validate": "newData.hasChildren(['role']) && (newData.child('role').val() === 'admin' || newData.child('role').val() === 'site')"
+      }
+    },
+
+    "sites": {
+      ".read": "auth != null",
+      "$siteId": {
+        ".write": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'admin' || root.child('users').child(auth.uid).child('siteId').val() === $siteId)",
+        ".validate": "newData.hasChildren(['customerName', 'city', 'state'])"
+      }
+    },
+
+    "projects": {
+      ".read": "auth != null",
+      "$projectId": {
+        ".write": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'admin' || (!data.exists() && newData.exists() && root.child('users').child(auth.uid).child('siteId').val() === newData.child('siteId').val()) || (data.exists() && !newData.exists() && root.child('users').child(auth.uid).child('siteId').val() === data.child('siteId').val()) || (data.exists() && newData.exists() && root.child('users').child(auth.uid).child('siteId').val() === data.child('siteId').val() && newData.child('siteId').val() === data.child('siteId').val()))",
+        ".validate": "newData.hasChildren(['name', 'siteId'])",
+
+        "actions": {
+          "$actionId": {
+            ".write": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'admin' || root.child('users').child(auth.uid).child('siteId').val() === root.child('projects').child($projectId).child('siteId').val())",
+
+            "notes": {
+              "$noteId": {
+                ".write": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'admin' || root.child('users').child(auth.uid).child('siteId').val() === root.child('projects').child($projectId).child('siteId').val())"
+              }
+            }
+          }
+        },
+
+        "milestones": {
+          "$milestoneId": {
+            ".write": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'admin' || root.child('users').child(auth.uid).child('siteId').val() === root.child('projects').child($projectId).child('siteId').val())"
+          }
+        }
+      }
+    }
+  }
+}
